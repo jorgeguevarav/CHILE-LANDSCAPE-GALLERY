@@ -20,13 +20,13 @@ npm run build
 npm start
 ```
 
-`npm start` requiere una compilación correcta previa. La compatibilidad del runtime y el despliegue en SiteGround deben verificarse por separado.
+`npm start` requiere una compilación correcta previa. El catálogo conectado a Sanity debe desplegarse como aplicación Node.js; la exportación estática anterior solo corresponde a la portada y no admite el catálogo ni Studio.
 
 ## Prueba en SiteGround
 
-**Node.js (recomendado, requerido para Brevo, formularios y Sanity):** sube un ZIP con `package.json`, `package-lock.json`, los archivos de configuración y las carpetas `src` y `public` en la raíz; sin `node_modules`, `.next` ni `.env`. SiteGround instala dependencias y ejecuta `npm run build`. Ajustes: Next.js, Node.js 24, npm, `run build`, usar lockfile.
+**Node.js:** sube un ZIP con `package.json`, `package-lock.json`, `sanity.config.ts`, los archivos de configuración y las carpetas `src` y `public` en la raíz; sin `node_modules`, `.next` ni `.env`. SiteGround instala dependencias y ejecuta `npm run build`. Ajustes: Next.js, Node.js 24, npm, `run build`, usar lockfile. Configura `SANITY_READ_TOKEN` como variable privada para build y ejecución antes del despliegue.
 
-**Exportación estática (alternativa sin Node.js):** `$env:STATIC_EXPORT='true'; npm run build` genera `out`, que se sube a `public_html`. No incluye optimización de imágenes ni rutas API. `public\.htaccess` y `public\index.html` solo se usan en este modo.
+No se admite `STATIC_EXPORT=true` para el catálogo ni Studio: requieren una aplicación Node.js. El ZIP estático anterior es una instantánea independiente de la portada, sin estas funcionalidades.
 
 Tras desplegar, comprueba `/en`, `/es`, las imágenes y el selector de idioma. `noindex, nofollow` no restringe el acceso público; protege el sitio con contraseña si la prueba debe ser privada.
 
@@ -35,11 +35,21 @@ Tras desplegar, comprueba `/en`, `/es`, las imágenes y el selector de idioma. `
 - Portada bilingüe basada en el diseño V1 aprobado.
 - Fotografía optimizada mediante `next/image`. Los archivos en `public/images/test` son imágenes de prueba, identificadas en el [manifiesto](../docs/fotos-test-v1/manifest.json); no son una selección aprobada para publicación.
 - Textos, firma, imágenes y contenido editorial provisionales. La página muestra un aviso de desarrollo y usa `noindex, nofollow`; no debe publicarse como versión final.
-- La navegación de colecciones y visión apunta a secciones de la portada. Las páginas de colección, obra y contacto, Sanity y Brevo aún no están implementados. El indicador de contacto no es un enlace funcional.
+- Las cuatro colecciones y 30 obras de prueba se consultan desde Sanity; las páginas de catálogo y obra están disponibles en ambos idiomas. Los títulos sin traducción muestran el original en español. Los textos y datos que faltan no se inventan.
+- Sanity Studio está disponible en `/studio` para los miembros autorizados. El inicio de sesión y la edición en el servidor desplegado aún deben comprobarse.
+- La página de contacto y Brevo aún no están implementados. El indicador de contacto no es un enlace funcional.
 
 ## Variables de entorno
 
-La aplicación actual no requiere variables de entorno para funcionar. Las credenciales y opciones para Sanity, Brevo y el despliegue se documentarán al implementar esas integraciones; nunca deben añadirse al repositorio ni exponerse en el navegador.
+El catálogo usa `SANITY_READ_TOKEN`, un token Viewer del proyecto de Sanity, solo en el servidor. Configúralo en `web/.env.local` para desarrollo y como variable privada en SiteGround. Sin él, las páginas del catálogo informan de un error en lugar de mostrar datos vacíos.
+
+La importación local de prueba (`node scripts/import-test-catalog.mjs`) requiere además `SANITY_IMPORT_TOKEN` con permisos Editor y los archivos originales en `docs`; no configures ese token de escritura en SiteGround. La importación no sobrescribe documentos existentes.
+
+Para preparar las traducciones propuestas de los 21 títulos en español, ejecuta `node scripts/propose-title-translations.mjs` para revisar los candidatos y añade `--apply` para crear borradores en Sanity. Se omiten obras con borradores o traducciones existentes y títulos originales cambiados. Las propuestas requieren revisión editorial y publicación manual; las nueve referencias antárticas se dejan sin modificar.
+
+Nunca añadas estos tokens al repositorio, al ZIP de despliegue ni a variables con prefijo `NEXT_PUBLIC_`. Las credenciales de Brevo se documentarán al implementar esa integración.
+
+El dataset `clg-development` es privado, pero el sitio publicado muestra los registros consultados. Las imágenes de un dataset de Sanity son accesibles a quien conozca su URL CDN, incluso si el dataset es privado. La carga de estas imágenes de prueba fue autorizada y no implica aprobación para lanzamiento.
 
 ## Compilación y compatibilidad local
 

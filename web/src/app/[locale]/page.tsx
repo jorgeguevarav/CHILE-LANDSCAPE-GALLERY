@@ -37,7 +37,7 @@ export default async function Home({
           <span>CHILE<br />LANDSCAPE GALLERY</span>
         </div>
         <nav className="nav" aria-label={text.navLabel}>
-          <a href="#collections"><span className="nav-number">01</span>{text.navCollections}</a>
+          <Link href={`/${locale}/collections`}><span className="nav-number">01</span>{text.navCollections}</Link>
           <a href="#vision"><span className="nav-number">02</span>{text.navVision}</a>
           <span className="nav-label"><span className="nav-number">03</span>{text.navContactPreview}</span>
           <Link className="language" href={`/${otherLocale}`} hrefLang={otherLocale} lang={otherLocale} aria-label={text.languageLabel}>
@@ -63,7 +63,7 @@ export default async function Home({
           </div>
           <div>
             <p>{text.introText}</p>
-            <a className="cta" href="#collections">{text.explore.toUpperCase()} →</a>
+            <Link className="cta" href={`/${locale}/collections`}>{text.explore.toUpperCase()} →</Link>
           </div>
         </section>
         <section className="collections" id="collections">
@@ -74,11 +74,13 @@ export default async function Home({
           <div className="grid">
             {collectionImages.map(({ key, id, image }) => (
               <figure className="collection" key={key}>
+                <Link className="catalog-card" href={`/${locale}/collections/${key}`}>
                 <div className="photo">
                   <Image src={image} alt={text.collections[key].alt} sizes="(max-width: 750px) 88vw, 43vw" quality={85} />
                   <span className="signature" aria-hidden="true">Test Signature</span>
                 </div>
                 <figcaption><h3>{text.collections[key].title}</h3><small>{id}</small></figcaption>
+                </Link>
               </figure>
             ))}
           </div>

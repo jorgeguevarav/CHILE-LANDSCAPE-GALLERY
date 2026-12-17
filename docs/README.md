@@ -134,7 +134,8 @@ Contiene:
 | Volumen Inicial | 30 obras + 5-10 artículos | [Catálogo](./03-contenido/01-catalogo.md) |
 | Frontend | Next.js + React + TypeScript | [Arquitectura](./02-tecnica/01-arquitectura.md) |
 | CMS | Sanity | [Arquitectura](./02-tecnica/01-arquitectura.md) |
-| Hosting | Vercel | [Arquitectura](./02-tecnica/01-arquitectura.md) |
+| Hosting | SiteGround GrowBig | [Arquitectura](./02-tecnica/01-arquitectura.md) |
+| Formularios y Newsletter | Brevo | [Arquitectura](./02-tecnica/01-arquitectura.md) |
 | Estrategia SEO | Territorial (Chile, Patagonia, etc) | [SEO](./04-seo/01-estrategia-seo.md) |
 
 ---
@@ -179,7 +180,7 @@ Ver [Proyecto](./00-fundacional/01-proyecto.md#validaciones-pendientes) para má
 
 ### Fase 4: Deployment
 - [ ] Contenido completo en Sanity
-- [ ] Deploy a Vercel
+- [ ] Deploy a SiteGround GrowBig
 - [ ] Testing en producción
 - [ ] Configuración de SEO
 - [ ] Launch

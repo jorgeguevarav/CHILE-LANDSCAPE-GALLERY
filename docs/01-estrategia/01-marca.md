@@ -116,7 +116,7 @@ Chile Landscape Gallery (Marca Principal)
 
 ### Digital Prioritaria
 
-- Sitio web (Vercel + Next.js)
+- Sitio web (SiteGround GrowBig + Next.js)
 - SEO (Journal como autoridad)
 - Redes sociales (Instagram, LinkedIn)
 - Newsletter

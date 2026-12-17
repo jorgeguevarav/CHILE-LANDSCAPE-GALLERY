@@ -3,6 +3,8 @@
 
 **Propósito:** Este archivo consolida los documentos originales del proyecto para referencia histórica. La documentación actual y definitiva se encuentra en la estructura EFS.
 
+> **Nota de vigencia:** Este archivo conserva decisiones de la primera version de la documentacion. Las referencias a Vercel son historicas y quedan reemplazadas por la decision vigente: SiteGround GrowBig. La integracion de formularios y Newsletter vigente es Brevo. Consultar [Arquitectura tecnica](../02-tecnica/01-arquitectura.md).
+
 ---
 
 ## Archivos Fuente Procesados

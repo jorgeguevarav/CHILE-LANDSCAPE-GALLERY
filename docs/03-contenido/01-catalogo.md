@@ -296,6 +296,6 @@ Featured: [Sí / No]
 - [ ] Historias/descripciones de cada obra
 - [ ] Fotos de alta resolución (todas)
 - [ ] Premios a incluir y links
-- [ ] Formularios de contacto (Hubspot, Formspree, etc)
+- [ ] Formularios de contacto integrados con Brevo
 - [ ] Email de contacto
-- [ ] Integración newsletter
+- [ ] Newsletter integrado con Brevo y double opt-in

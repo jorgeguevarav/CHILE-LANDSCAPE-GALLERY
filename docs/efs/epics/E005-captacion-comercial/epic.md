@@ -24,3 +24,4 @@ Captar oportunidades comerciales sin convertir el MVP en un ecommerce tradiciona
 - Las consultas pueden enviarse desde paginas publicas.
 - No hay pagos, checkout, carrito o CRM en el MVP.
 - Los formularios permiten segmentar consultas comerciales.
+- Brevo se utiliza solo para gestionar envios y suscripciones; no se implementa un CRM.

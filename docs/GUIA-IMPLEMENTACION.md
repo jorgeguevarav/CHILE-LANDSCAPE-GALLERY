@@ -106,7 +106,8 @@ Antes de comenzar diseño:
 - [ ] Configurar ambiente de desarrollo
 - [ ] Setup de proyecto TypeScript
 - [ ] Configurar Sanity CMS
-- [ ] Setup de Vercel
+- [ ] Configurar proyecto Node.js en SiteGround GrowBig y conectarlo con GitHub
+- [ ] Configurar Brevo para correo transaccional y Newsletter
 
 **Tareas:**
 
@@ -123,13 +124,19 @@ npm install next-sanity @sanity/image-url
 # 3. Configurar Sanity
 sanity init --project-id <project-id> --dataset production
 
-# 4. Setup de variables de entorno
+# 4. Setup de variables de entorno privadas
 # .env.local
 NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2023-05-03
 SANITY_API_TOKEN=
+BREVO_API_KEY=
+BREVO_CONTACT_LIST_ID=
+BREVO_DOI_TEMPLATE_ID=
+CONTACT_DESTINATION_EMAIL=
 ```
+
+Las claves privadas se mantienen en `.env.local` solo en desarrollo y se configuran como variables privadas en SiteGround; nunca se guardan en Git ni se exponen con prefijo `NEXT_PUBLIC_`.
 
 **Equipo:** 1 Developer Backend + 1 DevOps
 
@@ -137,7 +144,8 @@ SANITY_API_TOKEN=
 - ✅ Repositorio Git configurado
 - ✅ Ambiente de desarrollo funcional
 - ✅ Sanity Cloud instance
-- ✅ Preview deployment en Vercel
+- ✅ Despliegue de prueba Node.js en SiteGround GrowBig
+- ✅ Integracion de formularios lista para Brevo
 
 ---
 
@@ -403,7 +411,8 @@ Completar antes de comenzar Fase 2 (Diseño):
 - [ ] Registrar dominio (chilelandscapegallery.com)
 - [ ] Setup Google Analytics 4
 - [ ] Setup Google Search Console
-- [ ] Preparar hosting (Vercel account)
+- [ ] Preparar hosting (SiteGround GrowBig)
+- [ ] Crear cuenta Brevo, autenticar dominio remitente (SPF/DKIM) y configurar plantilla double opt-in
 
 ### Preparación Legal
 - [ ] Derechos de fotografías
@@ -484,7 +493,8 @@ Completar antes de comenzar Fase 2 (Diseño):
 - **Design:** Figma
 - **Frontend:** Next.js 14+ / React 18+
 - **CMS:** Sanity
-- **Hosting:** Vercel
+- **Hosting:** SiteGround GrowBig (Node.js)
+- **Formularios y Newsletter:** Brevo
 - **Analytics:** Google Analytics 4
 - **SEO:** Google Search Console, Ahrefs (futuro)
 - **Versioning:** Git / GitHub
@@ -493,7 +503,8 @@ Completar antes de comenzar Fase 2 (Diseño):
 ### Documentación Externa
 - [Next.js Docs](https://nextjs.org/docs)
 - [Sanity Docs](https://www.sanity.io/docs)
-- [Vercel Docs](https://vercel.com/docs)
+- [SiteGround Node.js Projects](https://www.siteground.com/blog/hosting-node-js-projects-with-siteground)
+- [Brevo API Docs](https://developers.brevo.com/)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 - [Schema.org](https://schema.org/)
 

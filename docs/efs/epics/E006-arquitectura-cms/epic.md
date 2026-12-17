@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Entregar una plataforma headless mantenible con Next.js, React, TypeScript, Tailwind, Sanity y Vercel.
+Entregar una plataforma headless mantenible con Next.js, React, TypeScript, Tailwind, Sanity y SiteGround GrowBig.
 
 ## Alcance
 
@@ -10,7 +10,7 @@ Entregar una plataforma headless mantenible con Next.js, React, TypeScript, Tail
 - Tipos y componentes reutilizables.
 - Schemas Sanity.
 - Renderizado SSR, SSG o ISR segun el caso.
-- Despliegue en Vercel.
+- Despliegue Node.js en SiteGround GrowBig desde GitHub.
 
 ## Features
 
@@ -24,4 +24,4 @@ Entregar una plataforma headless mantenible con Next.js, React, TypeScript, Tail
 
 - El contenido se administra desde Sanity.
 - El frontend consume contenido mediante GROQ.
-- El despliegue funcional queda preparado para Vercel.
+- El despliegue funcional queda preparado para SiteGround GrowBig.

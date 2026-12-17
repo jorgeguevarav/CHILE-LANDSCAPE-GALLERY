@@ -26,12 +26,13 @@
 | **Sanity API** | Acceso a contenido desde Next.js |
 | **Sanity Cloud** | Hosting de CMS |
 
-### Hosting & Deployment
+### Infraestructura y servicios externos
 
 | Tecnología | Propósito |
 |------------|-----------|
-| **Vercel** | Hosting de aplicación Next.js |
-| **Vercel Analytics** | Monitoreo de performance |
+| **SiteGround GrowBig** | Hosting Node.js para la aplicación Next.js |
+| **GitHub** | Control de versiones y origen de despliegues |
+| **Brevo** | Envío de consultas de contacto y gestión de suscripciones Newsletter |
 
 ---
 
@@ -45,7 +46,7 @@
                        │ HTTP/HTTPS
                        ↓
         ┌──────────────────────────────┐
-        │      VERCEL (Hosting)        │
+        │  SITEGROUND GROWBIG (Node.js)│
         │                              │
         │  ┌──────────────────────┐   │
         │  │   Next.js App        │   │
@@ -57,19 +58,16 @@
         │  └──────────┬───────────┘   │
         │             │                 │
         └─────────────┼─────────────────┘
-                      │ API Calls
-                      ↓
-        ┌──────────────────────────────┐
-        │   SANITY CMS (Content API)   │
-        │                              │
-        │ • Photographers              │
-        │ • Collections                │
-        │ • Artworks                   │
-        │ • Awards                     │
-        │ • Articles                   │
-        │ • Pages                      │
-        │ • Settings                   │
-        └──────────────────────────────┘
+                      │
+            ┌─────────┴───────────┐
+            │                     │
+       GROQ/API              HTTPS API
+            ↓                     ↓
+┌──────────────────────┐  ┌──────────────────────┐
+│ SANITY CMS           │  │ BREVO                │
+│ Contenido editorial  │  │ Contacto transacc.  │
+│ y de galeria         │  │ Newsletter + DOI    │
+└──────────────────────┘  └──────────────────────┘
 ```
 
 ---
@@ -233,7 +231,18 @@ Aplicable a:
 ```
 /api/revalidate → Webhook desde Sanity
 /api/sitemap → Generación de sitemap.xml
+/api/contact → Validacion server-side y envio via Brevo
+/api/newsletter → Alta Brevo con confirmacion double opt-in
 ```
+
+### Formularios
+
+- Los formularios llaman rutas server-side de Next.js; el navegador nunca recibe la API key de Brevo.
+- Contacto: enviar la consulta al correo de destino mediante el servicio transaccional de Brevo. No agregar automaticamente al remitente a listas de marketing.
+- Newsletter: agregar el email a la lista de Brevo mediante double opt-in; confirmar la suscripcion solo despues de la confirmacion del usuario.
+- Guardar `BREVO_API_KEY`, `BREVO_CONTACT_LIST_ID`, `BREVO_DOI_TEMPLATE_ID` y `CONTACT_DESTINATION_EMAIL` como variables de entorno privadas en desarrollo y SiteGround.
+- Validar datos en servidor, limitar abuso y usar campo honeypot; mostrar errores de envio sin exponer respuestas internas del proveedor.
+- Incluir consentimiento explicito, politica de privacidad y opcion de baja en comunicaciones promocionales.
 
 ---
 
@@ -248,7 +257,7 @@ Aplicable a:
 
 ### Performance
 
-- **Compression:** Gzip automático en Vercel
+- **Compression:** Verificar compresion HTTP en SiteGround durante la puesta en produccion
 - **Caching:** Estrategia agresiva
 - **Code Splitting:** Automático con Next.js
 - **Bundle Size:** <100KB JS initial
@@ -279,5 +288,6 @@ Aplicable a:
 - [ ] Structured Data válido (JSON-LD)
 - [ ] Lighthouse Desktop ≥ 90
 - [ ] Lighthouse Mobile ≥ 85
-- [ ] Deploy en Vercel funcionando
-- [ ] Preview en Vercel funcionando
+- [ ] Aplicacion Node.js desplegada desde GitHub en SiteGround GrowBig
+- [ ] Variables de entorno configuradas en SiteGround sin exponer secretos
+- [ ] Formularios de contacto y Newsletter integrados con Brevo

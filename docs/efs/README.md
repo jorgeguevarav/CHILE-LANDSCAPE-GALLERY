@@ -19,9 +19,11 @@ La estructura EFS organiza el trabajo en:
 | E005 | [Captacion comercial](epics/E005-captacion-comercial/epic.md) | Captar leads de Hospitality, Licensing y contacto |
 | E006 | [Arquitectura y CMS](epics/E006-arquitectura-cms/epic.md) | Implementar Next.js, Sanity y despliegue |
 | E007 | [SEO y rendimiento](epics/E007-seo-rendimiento/epic.md) | Indexacion, metadata, structured data y performance |
+| E008 | [Diseño UX/UI](epics/E008-diseno-ux-ui/epic.md) | Crear y aprobar el diseño visual antes de desarrollar la interfaz |
 
 ## Reglas
 
 - Cada feature pertenece a un epic y contiene al menos una story.
 - Cada story debe tener descripcion, criterios de aceptacion y dependencias.
+- El desarrollo de interfaz depende de la aprobacion de los entregables de E008.
 - Los documentos originales Markdown permanecen como fuente historica en `ideas/`.

@@ -1,0 +1,2 @@
+import {author} from '@/lib/data';import {Photo} from '@/components/ui';import {Rich} from '@/components/portable';import {notFound} from 'next/navigation';
+export default async function Page({params}:{params:Promise<{slug:string}>}){const a=await author((await params).slug);if(!a)notFound();return <div className='container-page'><p className='eyebrow'>Founder Photographer</p><h1 className='my-6'>{a.name}</h1><p className='muted my-6'>{a.shortBio}</p><Photo pic={a.portrait} alt={a.name}/><div className='my-12'><Rich value={a.fullBio}/></div></div>};

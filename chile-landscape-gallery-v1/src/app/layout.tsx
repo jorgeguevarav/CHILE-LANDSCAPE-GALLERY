@@ -1,0 +1,7 @@
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import './globals.css';
+const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';
+export const metadata:Metadata={metadataBase:new URL(base),title:{default:'Chile Landscape Gallery | Fine Art Photography Prints of Chile',template:'%s | Chile Landscape Gallery'},description:'Fine Art Photography Prints of Chile: Patagonia, Andes, Antarctica and Atacama.',openGraph:{type:'website',siteName:'Chile Landscape Gallery'}};
+const nav=[['Collections','/collections'],['Photographer','/photographers/carlos-guevara-vivanco'],['Awards','/awards'],['Journal','/journal'],['Hospitality','/hospitality'],['Licensing','/licensing'],['Contact','/contact']];
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang='en'><body><header className='border-b border-[#354137]'><nav aria-label='Main navigation' className='container-page flex flex-wrap gap-5 justify-between items-center'><Link href='/' className='font-serif text-xl'>CHILE LANDSCAPE GALLERY</Link><div className='flex flex-wrap gap-4 text-sm'>{nav.map(([name,url])=><Link key={url} href={url} className='hover:underline'>{name}</Link>)}</div></nav></header><main>{children}</main><footer className='border-t border-[#354137] mt-20'><div className='container-page flex flex-wrap gap-3 justify-between muted text-sm'><span>Chile Landscape Gallery · Fine Art Photography Prints of Chile</span><Link href='/contact'>Contact</Link></div></footer></body></html>}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colecciones y obra en revisión | Chile Landscape Gallery</title>
+  <style>
+    :root { --paper: #141917; --stone: #202622; --ink: #f2eee5; --muted: #c1c6be; --earth: #e2a17a; --line: #48504a; --frame: #aaa99b; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #101411; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--earth); outline-offset: 4px; }
+    img { display: block; max-width: 100%; }
+    .review { padding: 18px 5%; background: #30362f; color: #fff; font-size: 13px; text-align: center; }
+    .review p { margin: 0; }
+    .review nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+    .review a { text-underline-offset: 3px; }
+    .screen { max-width: 1800px; margin: auto; background: var(--paper); }
+    .screen + .screen { border-top: 12px solid #30362f; }
+    .screen-label { padding: 12px 5%; background: #30362f; color: #fff; font-size: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 25px 5%; }
+    .brand { display: flex; align-items: center; gap: 16px; font-size: 10px; font-weight: 600; letter-spacing: .18em; line-height: 1.55; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--earth); color: var(--earth); letter-spacing: .08em; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 12px; letter-spacing: .04em; }
+    .nav a { text-decoration: none; }
+    .nav a:not(.language) { padding: 8px 0; border-bottom: 1px solid transparent; }
+    .nav a:not(.language):hover, .nav a:not(.language):focus-visible, .nav a[aria-current="page"] { border-color: var(--earth); }
+    .nav .number { margin-right: 7px; color: var(--earth); font-size: 9px; }
+    .language { padding: 8px 11px; border: 1px solid var(--line); color: var(--earth); font-size: 11px; letter-spacing: .1em; }
+    .language:hover { border-color: var(--earth); color: var(--ink); }
+    .wrap { padding-right: 7%; padding-left: 7%; }
+    .intro { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 8%; padding-top: 82px; padding-bottom: 80px; }
+    .eyebrow { margin: 0; color: var(--earth); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 20px 0 0; font-size: clamp(42px, 5.3vw, 86px); font-weight: 300; letter-spacing: -.045em; line-height: 1.04; }
+    h2 { margin: 12px 0 0; font-size: clamp(30px, 3.5vw, 52px); font-weight: 300; letter-spacing: -.035em; line-height: 1.15; }
+    .intro p:not(.eyebrow), .body-copy { max-width: 500px; margin-bottom: 0; color: var(--muted); font-size: 17px; }
+    .collection-area { padding-top: 80px; padding-bottom: 100px; background: var(--stone); }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .section-top p { margin: 0; color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; align-items: start; }
+    .grid > :nth-child(even) { margin-top: 70px; }
+    figure { min-width: 0; margin: 0; }
+    .photo { position: relative; }
+    .photo img { width: 100%; height: auto; border: 3px solid var(--frame); }
+    .signature { position: absolute; right: 16px; bottom: 14px; color: #fff; font-family: "Freestyle Script", "Segoe Script", cursive; font-size: clamp(23px, 2vw, 30px); line-height: 1; text-shadow: 0 1px 3px #000; pointer-events: none; }
+    figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; }
+    figcaption h3 { margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: 300; }
+    figcaption small { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+    .card-link { display: block; text-decoration: none; }
+    figcaption a { text-decoration: none; }
+    figcaption a:hover { color: var(--earth); }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 30px; color: var(--muted); font-size: 12px; }
+    .breadcrumb a { text-underline-offset: 4px; }
+    .breadcrumb span[aria-hidden] { color: var(--earth); }
+    .collection-hero { position: relative; }
+    .collection-hero img { width: 100%; height: clamp(220px, 36vw, 520px); object-fit: cover; }
+    .collection-intro { padding-top: 60px; padding-bottom: 70px; }
+    .collection-intro .intro { padding: 0; }
+    .artwork { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .7fr); gap: 5%; align-items: start; padding-top: 42px; padding-bottom: 90px; }
+    .artwork .photo img { border: 0; }
+    .artwork-info { padding-top: 10px; }
+    .artwork-info h1 { font-size: clamp(36px, 3.8vw, 62px); }
+    .artwork-info .body-copy { margin-top: 26px; }
+    .metadata { margin: 32px 0; border-top: 1px solid var(--line); }
+    .metadata div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .metadata dt { color: var(--muted); font-size: 12px; }
+    .metadata dd { margin: 0; font-size: 13px; }
+    .cta { display: inline-block; padding: 0 0 12px; border-bottom: 1px solid var(--earth); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-decoration: none; }
+    .cta:hover { color: var(--earth); }
+    .notice { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
+    .related { padding-top: 65px; padding-bottom: 90px; background: var(--stone); }
+    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 26px 5%; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    @media (max-width: 750px) {
+      .header { align-items: flex-start; flex-direction: column; padding: 22px 5%; }
+      .nav { gap: 14px 20px; }
+      .intro, .artwork { grid-template-columns: 1fr; gap: 24px; }
+      .intro { padding-top: 50px; padding-bottom: 55px; }
+      .intro p:not(.eyebrow), .body-copy { font-size: 16px; }
+      .collection-area { padding-top: 55px; padding-bottom: 65px; }
+      .grid { grid-template-columns: 1fr; gap: 34px; }
+      .grid > :nth-child(even) { margin-top: 0; }
+      .collection-intro { padding-top: 40px; padding-bottom: 50px; }
+      .artwork { padding-top: 30px; padding-bottom: 60px; }
+      .related { padding-top: 50px; padding-bottom: 60px; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="review">
+    <p><strong>Propuesta de diseño · No es el sitio final.</strong> Fotografías, traducciones y textos de prueba; solo Patagonia y TEST-001 tienen detalle en esta maqueta.</p>
+    <nav aria-label="Elegir pantalla de la maqueta">
+      <a href="#collections-en" lang="en">Collections · EN</a><a href="#collection-en" lang="en">Patagonia · EN</a><a href="#artwork-en" lang="en">Artwork · EN</a>
+      <a href="#collections-es">Colecciones · ES</a><a href="#collection-es">Patagonia · ES</a><a href="#artwork-es">Obra · ES</a>
+    </nav>
+  </div>
+  <main>
+    <section class="screen" id="collections-en" lang="en">
+      <div class="screen-label">01 / COLLECTIONS · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Collections navigation"><a href="#collections-en" aria-current="page"><span class="number">01</span>Collections</a><a href="#collection-en"><span class="number">02</span>Explore Patagonia</a><a class="language" href="#collections-es" lang="es">ES ↓</a></nav>
+      </header>
+      <div class="intro wrap"><div><p class="eyebrow">Landscapes / Collections</p><h1>Places that<br>stay with us.</h1></div><p>Four distinct territories, one photographic vision. Explore the landscapes through light, texture and scale.</p></div>
+      <div class="collection-area wrap">
+        <div class="section-top"><div><p class="eyebrow">Explore by collection</p><h2>Four landscapes</h2></div><p>Selected test images</p></div>
+        <div class="grid">
+          <figure><a class="card-link" href="#collection-en" aria-label="Explore the Patagonia collection"><div class="photo"><img src="fotos-test-v1/TEST-005.jpg" alt="Patagonian peaks above a lake"><span class="signature" aria-hidden="true">Test Signature</span></div></a><figcaption><h3><a href="#collection-en">Patagonia →</a></h3><small>TEST-005</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-011.jpg" alt="Warm light on an Andean mountain"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>The Andes</h3><small>TEST-011 · PREVIEW</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-010.jpg" alt="Black and white rock formations in Atacama"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Atacama</h3><small>TEST-010 · PREVIEW</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-022.webp" alt="Antarctic mountains and ice"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Antarctica</h3><small>TEST-022 · PREVIEW</small></figcaption></figure>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>COLLECTIONS · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="collection-en" lang="en">
+      <div class="screen-label">02 / COLLECTION DETAIL · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Collection detail navigation"><a href="#collections-en"><span class="number">01</span>Collections</a><a href="#artwork-en"><span class="number">02</span>View artwork</a><a class="language" href="#collection-es" lang="es">ES ↓</a></nav>
+      </header>
+      <div class="collection-hero"><img src="fotos-test-v1/TEST-001.jpg" alt="Snow-covered Patagonian peaks beneath clouds"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="collection-intro wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#collections-en">Collections</a><span aria-hidden="true">/</span><span aria-current="page">Patagonia</span></nav>
+        <div class="intro"><div><p class="eyebrow">Collection / 01</p><h1>Patagonia.</h1></div><p>Mountains, ice and changing light. A selection of test images exploring the scale and atmosphere of the southern landscape.</p></div>
+      </div>
+      <div class="collection-area wrap">
+        <div class="section-top"><div><p class="eyebrow">A closer look</p><h2>Selected photographs</h2></div><p>Test selection · 4 works</p></div>
+        <div class="grid">
+          <figure><a class="card-link" href="#artwork-en" aria-label="View Where the sky descends to stone"><div class="photo"><img src="fotos-test-v1/TEST-001.jpg" alt="Snow-covered Patagonian peaks beneath clouds"><span class="signature" aria-hidden="true">Test Signature</span></div></a><figcaption><h3><a href="#artwork-en">Where the sky descends to stone →</a></h3><small>TEST-001</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-002.jpg" alt="Patagonian mountains beneath a dramatic sky"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Patagonia study</h3><small>TEST-002 · PREVIEW</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-003.jpg" alt="Patagonian mountains and landscape"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Patagonia study</h3><small>TEST-003 · PREVIEW</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-005.jpg" alt="Patagonian peaks above a lake"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Patagonia study</h3><small>TEST-005 · PREVIEW</small></figcaption></figure>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>PATAGONIA · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="artwork-en" lang="en">
+      <div class="screen-label">03 / ARTWORK · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Artwork navigation"><a href="#collections-en"><span class="number">01</span>Collections</a><a href="#collection-en"><span class="number">02</span>Patagonia</a><a class="language" href="#artwork-es" lang="es">ES ↓</a></nav>
+      </header>
+      <nav class="breadcrumb wrap" aria-label="Breadcrumb"><a href="#collections-en">Collections</a><span aria-hidden="true">/</span><a href="#collection-en">Patagonia</a><span aria-hidden="true">/</span><span aria-current="page">TEST-001</span></nav>
+      <div class="artwork wrap">
+        <div class="photo"><img src="fotos-test-v1/TEST-001.jpg" alt="Snow-covered Patagonian peaks beneath clouds"><span class="signature" aria-hidden="true">Test Signature</span></div>
+        <div class="artwork-info"><p class="eyebrow">Patagonia / TEST-001</p><h1>Where the sky descends to stone.</h1><p class="body-copy">A placeholder for the story behind the photograph, its setting and the photographer’s perspective.</p>
+          <dl class="metadata"><div><dt>Photographer</dt><dd>Carlos Guevara Vivanco</dd></div><div><dt>Collection</dt><dd>Patagonia</dd></div><div><dt>Location</dt><dd>To be confirmed</dd></div><div><dt>Edition</dt><dd>Details to be confirmed</dd></div></dl>
+          <a class="cta" href="#inquiry-note-en">INQUIRE ABOUT THIS WORK →</a><p class="notice" id="inquiry-note-en">Preview only: the inquiry flow will be designed separately. Title translation, story and details are provisional.</p>
+        </div>
+      </div>
+      <div class="related wrap"><div class="section-top"><div><p class="eyebrow">Continue exploring</p><h2>More from Patagonia</h2></div><p>Related works · preview</p></div>
+        <div class="related-grid"><figure><div class="photo"><img src="fotos-test-v1/TEST-002.jpg" alt="Patagonian mountains beneath a dramatic sky"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Patagonia study</h3><small>TEST-002 · PREVIEW</small></figcaption></figure><figure><div class="photo"><img src="fotos-test-v1/TEST-003.jpg" alt="Patagonian mountains and landscape"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Patagonia study</h3><small>TEST-003 · PREVIEW</small></figcaption></figure></div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>ARTWORK · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="collections-es" lang="es">
+      <div class="screen-label">04 / COLECCIONES · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Navegación de colecciones"><a href="#collections-es" aria-current="page"><span class="number">01</span>Colecciones</a><a href="#collection-es"><span class="number">02</span>Explorar Patagonia</a><a class="language" href="#collections-en" lang="en">EN ↑</a></nav>
+      </header>
+      <div class="intro wrap"><div><p class="eyebrow">Paisajes / Colecciones</p><h1>Lugares que<br>permanecen.</h1></div><p>Cuatro territorios distintos, una mirada fotográfica. Explora los paisajes a través de la luz, la textura y la escala.</p></div>
+      <div class="collection-area wrap">
+        <div class="section-top"><div><p class="eyebrow">Explorar por colección</p><h2>Cuatro paisajes</h2></div><p>Imágenes de prueba seleccionadas</p></div>
+        <div class="grid">
+          <figure><a class="card-link" href="#collection-es" aria-label="Explorar la colección Patagonia"><div class="photo"><img src="fotos-test-v1/TEST-005.jpg" alt="Cumbres patagónicas sobre un lago"><span class="signature" aria-hidden="true">Test Signature</span></div></a><figcaption><h3><a href="#collection-es">Patagonia →</a></h3><small>TEST-005</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-011.jpg" alt="Luz cálida sobre una montaña de los Andes"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Los Andes</h3><small>TEST-011 · MUESTRA</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-010.jpg" alt="Formaciones rocosas de Atacama en blanco y negro"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Atacama</h3><small>TEST-010 · MUESTRA</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-022.webp" alt="Montañas y hielo de la Antártica"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Antártica</h3><small>TEST-022 · MUESTRA</small></figcaption></figure>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>COLECCIONES · PROPUESTA</span></footer>
+    </section>
+
+    <section class="screen" id="collection-es" lang="es">
+      <div class="screen-label">05 / DETALLE DE COLECCIÓN · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Navegación de detalle de colección"><a href="#collections-es"><span class="number">01</span>Colecciones</a><a href="#artwork-es"><span class="number">02</span>Ver obra</a><a class="language" href="#collection-en" lang="en">EN ↑</a></nav>
+      </header>
+      <div class="collection-hero"><img src="fotos-test-v1/TEST-001.jpg" alt="Cumbres nevadas de la Patagonia bajo nubes"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="collection-intro wrap">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="#collections-es">Colecciones</a><span aria-hidden="true">/</span><span aria-current="page">Patagonia</span></nav>
+        <div class="intro"><div><p class="eyebrow">Colección / 01</p><h1>Patagonia.</h1></div><p>Montañas, hielo y luz cambiante. Una selección de imágenes de prueba que explora la escala y la atmósfera del paisaje austral.</p></div>
+      </div>
+      <div class="collection-area wrap">
+        <div class="section-top"><div><p class="eyebrow">Una mirada más cercana</p><h2>Fotografías seleccionadas</h2></div><p>Selección de prueba · 4 obras</p></div>
+        <div class="grid">
+          <figure><a class="card-link" href="#artwork-es" aria-label="Ver Donde el cielo baja a la piedra"><div class="photo"><img src="fotos-test-v1/TEST-001.jpg" alt="Cumbres nevadas de la Patagonia bajo nubes"><span class="signature" aria-hidden="true">Test Signature</span></div></a><figcaption><h3><a href="#artwork-es">Donde el cielo baja a la piedra →</a></h3><small>TEST-001</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-002.jpg" alt="Montañas de la Patagonia bajo un cielo dramático"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Estudio de Patagonia</h3><small>TEST-002 · MUESTRA</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-003.jpg" alt="Montañas y paisaje de la Patagonia"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Estudio de Patagonia</h3><small>TEST-003 · MUESTRA</small></figcaption></figure>
+          <figure><div class="photo"><img src="fotos-test-v1/TEST-005.jpg" alt="Cumbres patagónicas sobre un lago"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Estudio de Patagonia</h3><small>TEST-005 · MUESTRA</small></figcaption></figure>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>PATAGONIA · PROPUESTA</span></footer>
+    </section>
+
+    <section class="screen" id="artwork-es" lang="es">
+      <div class="screen-label">06 / DETALLE DE OBRA · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header">
+        <div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div>
+        <nav class="nav" aria-label="Navegación de obra"><a href="#collections-es"><span class="number">01</span>Colecciones</a><a href="#collection-es"><span class="number">02</span>Patagonia</a><a class="language" href="#artwork-en" lang="en">EN ↑</a></nav>
+      </header>
+      <nav class="breadcrumb wrap" aria-label="Ruta de navegación"><a href="#collections-es">Colecciones</a><span aria-hidden="true">/</span><a href="#collection-es">Patagonia</a><span aria-hidden="true">/</span><span aria-current="page">TEST-001</span></nav>
+      <div class="artwork wrap">
+        <div class="photo"><img src="fotos-test-v1/TEST-001.jpg" alt="Cumbres nevadas de la Patagonia bajo nubes"><span class="signature" aria-hidden="true">Test Signature</span></div>
+        <div class="artwork-info"><p class="eyebrow">Patagonia / TEST-001</p><h1>Donde el cielo baja a la piedra.</h1><p class="body-copy">Espacio para la historia de la fotografía, su entorno y la mirada del fotógrafo.</p>
+          <dl class="metadata"><div><dt>Fotógrafo</dt><dd>Carlos Guevara Vivanco</dd></div><div><dt>Colección</dt><dd>Patagonia</dd></div><div><dt>Ubicación</dt><dd>Por confirmar</dd></div><div><dt>Edición</dt><dd>Detalles por confirmar</dd></div></dl>
+          <a class="cta" href="#inquiry-note-es">CONSULTAR POR ESTA OBRA →</a><p class="notice" id="inquiry-note-es">Solo muestra: el flujo de consulta se diseñará por separado. Título, historia y datos sujetos a validación.</p>
+        </div>
+      </div>
+      <div class="related wrap"><div class="section-top"><div><p class="eyebrow">Seguir explorando</p><h2>Más de Patagonia</h2></div><p>Obras relacionadas · muestra</p></div>
+        <div class="related-grid"><figure><div class="photo"><img src="fotos-test-v1/TEST-002.jpg" alt="Montañas de la Patagonia bajo un cielo dramático"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Estudio de Patagonia</h3><small>TEST-002 · MUESTRA</small></figcaption></figure><figure><div class="photo"><img src="fotos-test-v1/TEST-003.jpg" alt="Montañas y paisaje de la Patagonia"><span class="signature" aria-hidden="true">Test Signature</span></div><figcaption><h3>Estudio de Patagonia</h3><small>TEST-003 · MUESTRA</small></figcaption></figure></div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>OBRA · PROPUESTA</span></footer>
+    </section>
+  </main>
+</body>
+</html>

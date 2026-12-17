@@ -1,0 +1,272 @@
+﻿[
+    {
+        "test_id":  "TEST-001",
+        "collection":  "Patagonia",
+        "title":  "Donde el cielo baja a la piedra",
+        "local_file":  "TEST-001.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3259.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  669493
+    },
+    {
+        "test_id":  "TEST-002",
+        "collection":  "Patagonia",
+        "title":  "Donde el cielo se derrumba",
+        "local_file":  "TEST-002.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3226.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  666879
+    },
+    {
+        "test_id":  "TEST-003",
+        "collection":  "Patagonia",
+        "title":  "Donde la tierra se levanta",
+        "local_file":  "TEST-003.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3755.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  932994
+    },
+    {
+        "test_id":  "TEST-004",
+        "collection":  "Patagonia",
+        "title":  "Y la luz vino a buscar las montañas",
+        "local_file":  "TEST-004.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3608-v2.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  861225
+    },
+    {
+        "test_id":  "TEST-005",
+        "collection":  "Patagonia",
+        "title":  "Cuando la luz alcanza",
+        "local_file":  "TEST-005.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3577.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  1002041
+    },
+    {
+        "test_id":  "TEST-006",
+        "collection":  "Patagonia",
+        "title":  "Dos cordilleras",
+        "local_file":  "TEST-006.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/torres-dsc3401.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  840033
+    },
+    {
+        "test_id":  "TEST-007",
+        "collection":  "Patagonia",
+        "title":  "Hielo sobre el hielo",
+        "local_file":  "TEST-007.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/glaciar-grey-pared-02.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  803579
+    },
+    {
+        "test_id":  "TEST-008",
+        "collection":  "Patagonia",
+        "title":  "Cordillera sin nombre",
+        "local_file":  "TEST-008.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/glaciar-grey-pared-03.jpg",
+        "source_page":  "https://gvivanco.com/site/portafolio.html",
+        "bytes":  606497
+    },
+    {
+        "test_id":  "TEST-009",
+        "collection":  "Atacama",
+        "title":  "Huellas en el desierto",
+        "local_file":  "TEST-009.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-petroglifos-yerbas-buenas.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1166250
+    },
+    {
+        "test_id":  "TEST-010",
+        "collection":  "Atacama",
+        "title":  "Las formas del tiempo",
+        "local_file":  "TEST-010.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-valle-arcoiris.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1101052
+    },
+    {
+        "test_id":  "TEST-011",
+        "collection":  "Andes",
+        "title":  "La última luz sobre los Andes",
+        "local_file":  "TEST-011.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-alto-de-los-leones.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  832767
+    },
+    {
+        "test_id":  "TEST-012",
+        "collection":  "Andes",
+        "title":  "Entre montañas y glaciares",
+        "local_file":  "TEST-012.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-parque-andino-juncal.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  415643
+    },
+    {
+        "test_id":  "TEST-013",
+        "collection":  "Andes",
+        "title":  "Lo que estaba allí",
+        "local_file":  "TEST-013.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-testimonio-hielo-juncal-2011.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1001009
+    },
+    {
+        "test_id":  "TEST-014",
+        "collection":  "Andes",
+        "title":  "Un registro de febrero de 2011",
+        "local_file":  "TEST-014.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-glaciar-juncal-febrero-2011.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1060961
+    },
+    {
+        "test_id":  "TEST-015",
+        "collection":  "Andes",
+        "title":  "La huella de los glaciares",
+        "local_file":  "TEST-015.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-canchitas-parque-andino-juncal.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  973321
+    },
+    {
+        "test_id":  "TEST-016",
+        "collection":  "Andes",
+        "title":  "Los colores de la cordillera de Santiago",
+        "local_file":  "TEST-016.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-cerro-el-pintor.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1178065
+    },
+    {
+        "test_id":  "TEST-017",
+        "collection":  "Andes",
+        "title":  "Las grandes cumbres de los Andes centrales",
+        "local_file":  "TEST-017.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-macizo-el-plomo.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  789997
+    },
+    {
+        "test_id":  "TEST-018",
+        "collection":  "Andes",
+        "title":  "El gigante de la cordillera de Santiago",
+        "local_file":  "TEST-018.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-cerro-el-plomo.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  546475
+    },
+    {
+        "test_id":  "TEST-019",
+        "collection":  "Andes",
+        "title":  "Las grandes paredes de los Andes centrales",
+        "local_file":  "TEST-019.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-cerro-leonera.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  888501
+    },
+    {
+        "test_id":  "TEST-020",
+        "collection":  "Andes",
+        "title":  "Nieves Negras — Volcán San José",
+        "local_file":  "TEST-020.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-nieves-negras-volcan-san-jose.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  1586423
+    },
+    {
+        "test_id":  "TEST-021",
+        "collection":  "Andes",
+        "title":  "La luz sobre los Andes",
+        "local_file":  "TEST-021.jpg",
+        "source_image_url":  "https://gvivanco.com/site/assets/paisajes-chile-volcan-san-jose-luz-andes.jpg",
+        "source_page":  "https://gvivanco.com/site/la-geografia-de-lo-inmenso",
+        "bytes":  407777
+    },
+    {
+        "test_id":  "TEST-022",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 01",
+        "local_file":  "TEST-022.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-839f8c872b15d6c3.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  291098
+    },
+    {
+        "test_id":  "TEST-023",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 02",
+        "local_file":  "TEST-023.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-d555c817f0097841.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  118694
+    },
+    {
+        "test_id":  "TEST-024",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 03",
+        "local_file":  "TEST-024.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-3d2c433a3d2a3a5b.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  156832
+    },
+    {
+        "test_id":  "TEST-025",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 04",
+        "local_file":  "TEST-025.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-8e15352d127825c0.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  113344
+    },
+    {
+        "test_id":  "TEST-026",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 05",
+        "local_file":  "TEST-026.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-181fe3e68ac75a0c.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  132946
+    },
+    {
+        "test_id":  "TEST-027",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 06",
+        "local_file":  "TEST-027.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-998fa200d86a7d3e.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  148434
+    },
+    {
+        "test_id":  "TEST-028",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 07",
+        "local_file":  "TEST-028.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-8aaf086f73421917.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  279128
+    },
+    {
+        "test_id":  "TEST-029",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 08",
+        "local_file":  "TEST-029.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-b022f35dc04e6757.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  241208
+    },
+    {
+        "test_id":  "TEST-030",
+        "collection":  "Antarctica",
+        "title":  "ANT-23 / 09",
+        "local_file":  "TEST-030.webp",
+        "source_image_url":  "https://gvivanco.com/site/assets/mas-alla-d79184313b03f926.webp",
+        "source_page":  "https://gvivanco.com/site/mas-alla-del-tiempo.html",
+        "bytes":  178932
+    }
+]

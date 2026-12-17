@@ -30,9 +30,9 @@ La estructura EFS del proyecto se encuentra en [docs/efs/README.md](efs/README.m
 
 Contiene:
 
-- 7 Epics.
-- 18 Features.
-- 37 Stories.
+- 8 Epics.
+- 21 Features.
+- 41 Stories.
 
 ---
 

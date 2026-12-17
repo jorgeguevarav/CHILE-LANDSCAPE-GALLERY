@@ -1,0 +1,16 @@
+import {content} from '@/sanity/lib';
+export type Pic={image?:unknown;alt?:string;caption?:string;credit?:string};
+export type Work={_id:string;title:string;slug:string;heroImage?:Pic;location?:string;year?:number;editionNotes?:string; story?:unknown[];photographer?:{name:string;slug:string};collection?:{title:string;slug:string};seo?:{title?:string;description?:string}};
+export type Collection={_id:string;title:string;slug:string;description?:string;heroImage?:Pic;seo?:{title?:string;description?:string}};
+export type Author={name:string;slug:string;shortBio?:string;fullBio?:unknown[];portrait?:Pic;country?:string};
+export type Article={title:string;slug:string;excerpt?:string;body?:unknown[];heroImage?:Pic;publishedAt?:string};
+export type Award={title:string;year?:number;organization?:string;result?:string;category?:string;externalLink?:string};
+export const collections=()=>content<Collection[]>(`*[_type=="collection"]|order(title asc){_id,title,"slug":slug.current,description,heroImage,seo}`);
+export const works=(coll?:string)=>content<Work[]>(`*[_type=="artwork" && (!defined($c) || collection->slug.current==$c)]|order(_createdAt desc){_id,title,"slug":slug.current,heroImage,location,year,editionNotes,story,seo,"photographer":photographer->{name,"slug":slug.current},"collection":collection->{title,"slug":slug.current}}`,{c:coll||null});
+export const work=(slug:string)=>content<Work|null>(`*[_type=="artwork" && slug.current==$s][0]{_id,title,"slug":slug.current,heroImage,gallery,location,year,editionNotes,story,seo,"photographer":photographer->{name,"slug":slug.current},"collection":collection->{title,"slug":slug.current}}`,{s:slug});
+export const collection=(slug:string)=>content<Collection|null>(`*[_type=="collection" && slug.current==$s][0]{_id,title,"slug":slug.current,description,heroImage,seo}`,{s:slug});
+export const authors=()=>content<Author[]>(`*[_type=="photographer"]{name,"slug":slug.current,shortBio,portrait,country}`);
+export const author=(slug:string)=>content<Author|null>(`*[_type=="photographer" && slug.current==$s][0]{name,"slug":slug.current,shortBio,fullBio,portrait,country}`,{s:slug});
+export const awards=()=>content<Award[]>(`*[_type=="award"]|order(year desc){title,year,organization,result,category,externalLink}`);
+export const articles=()=>content<Article[]>(`*[_type=="article"]|order(publishedAt desc){title,"slug":slug.current,excerpt,heroImage,publishedAt}`);
+export const article=(slug:string)=>content<Article|null>(`*[_type=="article" && slug.current==$s][0]{title,"slug":slug.current,excerpt,heroImage,publishedAt,body}`,{s:slug});

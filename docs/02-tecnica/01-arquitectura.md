@@ -13,7 +13,7 @@
 
 | Tecnología | Propósito |
 |------------|-----------|
-| **Next.js** | Framework React con SSR/SSG |
+| **Next.js App Router** | Rutas, layouts y renderizado SSR/SSG/ISR |
 | **React** | UI components |
 | **TypeScript** | Type safety |
 | **Tailwind CSS** | Estilos utility-first |
@@ -201,36 +201,18 @@
 
 ---
 
-## Estrategia de Renderizado
+## Estrategia de Renderizado - App Router
 
-### Pages Dinámicas (SSG con Revalidación)
+- Usar el directorio `app/` y layouts compartidos.
+- Generar estaticamente las paginas de contenido cuando sea posible; usar `revalidate` para actualizar contenido de Sanity.
+- Usar rutas dinamicas por slug para obras, colecciones y articulos; generar rutas conocidas en build cuando convenga.
+- Implementar invalidacion por webhook de Sanity mediante Route Handler y revalidacion por path o tag.
+- Implementar `app/sitemap.ts` y `app/robots.ts` como metadata routes.
 
-```
-getStaticProps() → Builds at build time
-revalidate: 3600 → Revalidación cada hora
-
-Aplicable a:
-- Home
-- Collections
-- Artworks
-- Photographers
-- Articles
-```
-
-### Pages Dinámicas (ISR)
-
-```
-fallback: 'blocking' → Renderiza on-demand
-Aplicable a:
-- Nuevos artículos
-- Nuevas obras
-```
-
-### API Routes
+### Route Handlers
 
 ```
 /api/revalidate → Webhook desde Sanity
-/api/sitemap → Generación de sitemap.xml
 /api/contact → Validacion server-side y envio via Brevo
 /api/newsletter → Alta Brevo con confirmacion double opt-in
 ```
@@ -264,7 +246,7 @@ Aplicable a:
 
 ### SEO
 
-- **SSR:** Todo contenido SEO renderizado server-side
+- **SSR/SSG/ISR:** Elegir por pagina con App Router; el contenido SEO debe llegar renderizado
 - **Metadata:** Generada dinámicamente desde Sanity
 - **Structured Data:** JSON-LD inyectado en head
 - **Sitemap:** Generado dinámicamente

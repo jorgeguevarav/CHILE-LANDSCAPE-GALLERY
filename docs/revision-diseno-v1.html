@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de diseño V1 | Chile Landscape Gallery</title>
+  <style>
+    :root { --paper: #141917; --stone: #202622; --ink: #f2eee5; --muted: #c1c6be; --earth: #e2a17a; --line: #48504a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--earth); outline-offset: 4px; }
+    .review { padding: 14px 6%; background: #30362f; color: #fff; font-size: 13px; text-align: center; }
+    .wrap { width: min(88%, 1200px); margin: 0 auto; }
+    .top { display: flex; align-items: center; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--line); font-size: 10px; font-weight: 600; letter-spacing: .18em; line-height: 1.55; }
+    .mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--earth); color: var(--earth); letter-spacing: .08em; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 8%; padding: 85px 0; }
+    .eyebrow { margin: 0; color: var(--earth); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 20px 0 0; font-size: clamp(42px, 5.3vw, 78px); font-weight: 300; letter-spacing: -.045em; line-height: 1.05; }
+    h2 { margin: 10px 0 0; font-size: clamp(30px, 3.5vw, 48px); font-weight: 300; letter-spacing: -.035em; line-height: 1.15; }
+    h3 { margin-bottom: 12px; font-size: 21px; font-weight: 400; }
+    .hero > p, .card p, li { color: var(--muted); }
+    .hero > p { max-width: 430px; margin-bottom: 0; }
+    .section { padding: 75px 0; border-top: 1px solid var(--line); }
+    .section-heading { margin-bottom: 38px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+    .card { padding: 30px; background: var(--stone); }
+    .card .eyebrow { margin-bottom: 16px; }
+    .card p:not(.eyebrow) { margin-bottom: 20px; font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; }
+    .links a { text-decoration-color: var(--earth); }
+    .links a:hover { color: var(--earth); }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+    ul { margin: 20px 0 0; padding-left: 20px; }
+    li + li { margin-top: 10px; }
+    .note { margin: 28px 0 0; color: var(--muted); font-size: 13px; }
+    .footer { padding: 26px 0 45px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    @media (max-width: 750px) {
+      .hero, .grid, .columns { grid-template-columns: 1fr; }
+      .hero { gap: 24px; padding: 60px 0; }
+      .section { padding: 55px 0; }
+      .columns { gap: 38px; }
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="review"><strong>Diseño V1 aprobado.</strong> Los contenidos definitivos siguen pendientes de validación; estas muestras no son el sitio funcional.</div>
+  <div class="wrap">
+    <header class="top"><span class="mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">Revisión / V1</p><h1>Una mirada<br>al conjunto.</h1></div><p>Un recorrido por las propuestas creadas hasta ahora para revisar el lenguaje visual, las páginas y su adaptación a ambos idiomas.</p></section>
+      <section class="section">
+        <div class="section-heading"><p class="eyebrow">01 / Recorrido</p><h2>Las propuestas</h2></div>
+        <div class="grid">
+          <div class="card"><p class="eyebrow">01 / Base visual</p><h3>Sistema visual</h3><p>Paleta, tipografía, grilla, navegación, galería y estados de formulario.</p><div class="links"><a href="sistema-visual-v1.html">Abrir guía visual ↗</a></div></div>
+          <div class="card"><p class="eyebrow">02 / Primera impresión</p><h3>Portada</h3><p>Fotografía principal, introducción y acceso a las colecciones.</p><div class="links"><a href="propuesta-portada-bilingue-v1.html#english" lang="en">English ↗</a><a href="propuesta-portada-bilingue-v1.html#espanol">Español ↗</a></div></div>
+          <div class="card"><p class="eyebrow">03 / Exploración</p><h3>Colecciones y obra</h3><p>Listado, colección Patagonia y detalle de una fotografía de ejemplo.</p><div class="links"><a href="propuesta-colecciones-obra-v1.html#collections-en" lang="en">Collections ↗</a><a href="propuesta-colecciones-obra-v1.html#collections-es">Colecciones ↗</a><a href="propuesta-colecciones-obra-v1.html#artwork-en" lang="en">Artwork ↗</a><a href="propuesta-colecciones-obra-v1.html#artwork-es">Obra ↗</a></div></div>
+          <div class="card"><p class="eyebrow">04 / Autoría y narrativa</p><h3>Fotógrafo, premios y Journal</h3><p>Perfil, reconocimientos, listado editorial y artículo de ejemplo.</p><div class="links"><a href="propuesta-fotografo-journal-v1.html#photographer-en" lang="en">Photographer ↗</a><a href="propuesta-fotografo-journal-v1.html#photographer-es">Fotógrafo ↗</a><a href="propuesta-fotografo-journal-v1.html#journal-en" lang="en">Journal EN ↗</a><a href="propuesta-fotografo-journal-v1.html#journal-es">Journal ES ↗</a></div></div>
+          <div class="card"><p class="eyebrow">05 / Relación comercial</p><h3>Hospitality, licencias y contacto</h3><p>Páginas comerciales y ejemplos de formularios, consentimiento y estados.</p><div class="links"><a href="propuesta-hospitality-licensing-contacto-v1.html#hospitality-en" lang="en">Hospitality EN ↗</a><a href="propuesta-hospitality-licensing-contacto-v1.html#hospitality-es">Hospitality ES ↗</a><a href="propuesta-hospitality-licensing-contacto-v1.html#contact-en" lang="en">Contact ↗</a><a href="propuesta-hospitality-licensing-contacto-v1.html#contact-es">Contacto ↗</a></div></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><p class="eyebrow">02 / Puntos de revisión</p><h2>Qué observar</h2></div>
+        <div class="columns">
+          <div><h3>Diseño y experiencia</h3><ul><li>Protagonismo de las fotografías, marcos y ubicación de la firma de prueba.</li><li>Colores, tipografía, jerarquía, espacios y navegación entre secciones.</li><li>Lectura y composición en escritorio y móvil; revisar también ambos idiomas.</li><li>Claridad de las consultas y de los ejemplos de error, envío y confirmación.</li></ul></div>
+          <div><h3>Contenido por validar</h3><ul><li>Fotografías definitivas, encuadres, retrato y firma real.</li><li>Biografía, premios y sus fuentes, proyectos, historias y datos de las obras.</li><li>Textos comerciales, restricciones de licencia y traducciones finales.</li><li>Funcionamiento real de la navegación, formularios y suscripción durante el desarrollo.</li></ul></div>
+        </div>
+        <p class="note">Las muestras se comprobaron a 1440, 390 y 320 px: imágenes cargadas, enlaces internos resueltos y sin desbordamiento horizontal. Esto no sustituye la revisión visual ni una auditoría completa de accesibilidad.</p>
+      </section>
+      <section class="section">
+        <p class="eyebrow">03 / Próximo paso</p><h2>De la visión al sitio.</h2>
+        <p class="note">El propietario aprobó el diseño V1 el 17 de diciembre de 2026, desbloqueando el desarrollo de interfaz según S041. Las propuestas son maquetas independientes: los formularios no envían datos y algunos enlaces solo muestran ejemplos. Las fotografías y los contenidos definitivos siguen pendientes de selección o validación.</p>
+      </section>
+    </main>
+    <footer class="footer">CHILE LANDSCAPE GALLERY · GUÍA DE REVISIÓN · V1</footer>
+  </div>
+</body>
+</html>

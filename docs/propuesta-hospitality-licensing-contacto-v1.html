@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospitality, Licensing y Contacto | Chile Landscape Gallery</title>
+  <style>
+    :root { --paper: #141917; --stone: #202622; --ink: #f2eee5; --muted: #c1c6be; --earth: #e2a17a; --line: #48504a; --frame: #aaa99b; --error: #ffb4a9; --success: #b4d7b6; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #101411; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--earth); outline-offset: 4px; }
+    img { display: block; max-width: 100%; }
+    .review { padding: 18px 5%; background: #30362f; color: #fff; font-size: 13px; text-align: center; }
+    .review p { margin: 0; }
+    .review nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+    .review a { text-underline-offset: 3px; }
+    .screen { max-width: 1800px; margin: auto; background: var(--paper); }
+    .screen + .screen { border-top: 12px solid #30362f; }
+    .screen-label { padding: 12px 5%; background: #30362f; color: #fff; font-size: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 25px 5%; }
+    .brand { display: flex; align-items: center; gap: 16px; font-size: 10px; font-weight: 600; letter-spacing: .18em; line-height: 1.55; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--earth); color: var(--earth); letter-spacing: .08em; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 12px; letter-spacing: .04em; }
+    .nav a { text-decoration: none; }
+    .nav a:not(.language) { padding: 8px 0; border-bottom: 1px solid transparent; }
+    .nav a:not(.language):hover, .nav a:not(.language):focus-visible, .nav a[aria-current="page"] { border-color: var(--earth); }
+    .number { margin-right: 7px; color: var(--earth); font-size: 9px; }
+    .language { padding: 8px 11px; border: 1px solid var(--line); color: var(--earth); font-size: 11px; letter-spacing: .1em; }
+    .language:hover { border-color: var(--earth); color: var(--ink); }
+    .wrap { padding-right: 7%; padding-left: 7%; }
+    .eyebrow { margin: 0; color: var(--earth); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 20px 0 0; font-size: clamp(42px, 5.3vw, 86px); font-weight: 300; letter-spacing: -.045em; line-height: 1.04; }
+    h2 { margin: 12px 0 0; font-size: clamp(30px, 3.5vw, 52px); font-weight: 300; letter-spacing: -.035em; line-height: 1.15; }
+    h3 { margin: 0 0 14px; font-size: 22px; font-weight: 300; line-height: 1.25; }
+    .intro { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 8%; padding-top: 82px; padding-bottom: 80px; }
+    .intro p:not(.eyebrow), .body-copy { max-width: 520px; margin-bottom: 0; color: var(--muted); font-size: 17px; }
+    .hero-image { position: relative; }
+    .hero-image img { width: 100%; height: clamp(220px, 38vw, 550px); object-fit: cover; }
+    .signature { position: absolute; right: 16px; bottom: 14px; color: #fff; font-family: "Freestyle Script", "Segoe Script", cursive; font-size: clamp(23px, 2vw, 30px); line-height: 1; text-shadow: 0 1px 3px #000; pointer-events: none; }
+    .area { padding-top: 80px; padding-bottom: 100px; background: var(--stone); }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .section-top > span { color: var(--muted); font-size: 12px; }
+    .three-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .item { padding-top: 24px; border-top: 1px solid var(--line); }
+    .item .eyebrow { margin-bottom: 20px; }
+    .item p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 30px; padding: 0 0 12px; border-bottom: 1px solid var(--earth); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-decoration: none; }
+    .cta:hover { color: var(--earth); }
+    .rights { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-top: 90px; padding-bottom: 100px; }
+    .rights p { max-width: 550px; margin: 0 0 18px; color: var(--muted); }
+    .contact { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding-top: 80px; padding-bottom: 100px; }
+    .contact-copy p:not(.eyebrow) { max-width: 430px; margin-top: 26px; color: var(--muted); }
+    .form-panel { padding: 32px; background: var(--stone); }
+    .form-panel h2 { margin-bottom: 18px; font-size: 30px; }
+    .help, .note { color: var(--muted); font-size: 13px; }
+    .field { margin: 22px 0; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; }
+    input, select, textarea { display: block; width: 100%; padding: 13px 14px; border: 1px solid #7e887f; border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    textarea { min-height: 130px; resize: vertical; }
+    .button { display: inline-block; padding: 13px 20px; border: 1px solid var(--line); background: var(--line); color: var(--ink); font: 600 12px "Segoe UI", Arial, sans-serif; letter-spacing: .06em; cursor: not-allowed; }
+    .states { padding-top: 75px; padding-bottom: 90px; background: var(--stone); }
+    .state-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .state { padding: 22px; border: 1px solid var(--line); background: var(--paper); }
+    .state strong { display: block; margin-bottom: 8px; font-size: 13px; }
+    .state p { margin: 0; color: var(--muted); font-size: 13px; }
+    .state.error p { color: var(--error); }
+    .state.success p { color: var(--success); }
+    .newsletter { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-top: 90px; padding-bottom: 100px; }
+    .newsletter-copy p:not(.eyebrow) { max-width: 480px; margin-top: 24px; color: var(--muted); }
+    .check { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0; }
+    .check input { width: 18px; height: 18px; flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--earth); }
+    .check label { margin: 0; }
+    .newsletter-states { margin-top: 24px; }
+    .newsletter-states p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 26px 5%; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    @media (max-width: 750px) {
+      .header { align-items: flex-start; flex-direction: column; padding: 22px 5%; }
+      .nav { gap: 14px 20px; }
+      .intro, .rights, .contact, .newsletter { grid-template-columns: 1fr; gap: 24px; }
+      .intro { padding-top: 50px; padding-bottom: 55px; }
+      .intro p:not(.eyebrow), .body-copy { font-size: 16px; }
+      .area, .rights, .contact, .newsletter, .states { padding-top: 55px; padding-bottom: 65px; }
+      .three-columns, .state-grid { grid-template-columns: 1fr; gap: 24px; }
+      .form-panel { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="review">
+    <p><strong>Propuesta de diseño · No es el sitio final.</strong> Textos y fotografías de prueba. Los formularios son muestras y no envían ni guardan datos.</p>
+    <nav aria-label="Elegir pantalla de la maqueta">
+      <a href="#hospitality-en" lang="en">Hospitality · EN</a><a href="#licensing-en" lang="en">Licensing · EN</a><a href="#contact-en" lang="en">Contact · EN</a>
+      <a href="#hospitality-es">Hospitality · ES</a><a href="#licensing-es">Licencias · ES</a><a href="#contact-es">Contacto · ES</a>
+    </nav>
+  </div>
+  <main>
+    <section class="screen" id="hospitality-en" lang="en">
+      <div class="screen-label">01 / HOSPITALITY · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Hospitality navigation"><a href="#hospitality-en" aria-current="page"><span class="number">01</span>Hospitality</a><a href="#licensing-en"><span class="number">02</span>Licensing</a><a href="#contact-en"><span class="number">03</span>Contact</a><a class="language" href="#hospitality-es" lang="es">ES ↓</a></nav></header>
+      <div class="intro wrap"><div><p class="eyebrow">Landscape / Hospitality</p><h1>Spaces with<br>a sense of place.</h1></div><p>Bring the character of the natural world into spaces designed to be experienced. An editorial concept for hospitality and interiors.</p></div>
+      <div class="hero-image"><img src="fotos-test-v1/TEST-005.jpg" alt="Patagonian peaks above a lake"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="area wrap"><div class="section-top"><div><p class="eyebrow">For considered spaces</p><h2>A landscape for every setting.</h2></div><span>Concept · test content</span></div>
+        <div class="three-columns"><div class="item"><p class="eyebrow">01 / Hotels</p><h3>Places to stay.</h3><p>Photography as part of the atmosphere of rooms and shared spaces.</p></div><div class="item"><p class="eyebrow">02 / Interior designers</p><h3>Spaces to shape.</h3><p>Explore works in dialogue with the material and character of a project.</p></div><div class="item"><p class="eyebrow">03 / Wineries</p><h3>Places with roots.</h3><p>Bring landscape into settings connected to territory and experience.</p></div></div>
+        <a class="cta" href="#contact-en">DISCUSS A PROJECT →</a><p class="note">Select “Hospitality” in the contact example; this preview does not preselect or send an inquiry.</p>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>HOSPITALITY · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="licensing-en" lang="en">
+      <div class="screen-label">02 / LICENSING · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Licensing navigation"><a href="#hospitality-en"><span class="number">01</span>Hospitality</a><a href="#licensing-en" aria-current="page"><span class="number">02</span>Licensing</a><a href="#contact-en"><span class="number">03</span>Contact</a><a class="language" href="#licensing-es" lang="es">ES ↓</a></nav></header>
+      <div class="intro wrap"><div><p class="eyebrow">Photography / Licensing</p><h1>Images with<br>purpose.</h1></div><p>Explore personal or commercial use of landscape photography through an inquiry tailored to the intended project.</p></div>
+      <div class="hero-image"><img src="fotos-test-v1/TEST-011.jpg" alt="Warm light on an Andean mountain"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="rights wrap"><div><p class="eyebrow">A considered use</p><h2>Every use<br>has a context.</h2></div><div><p>Tell us which image interests you and describe the intended use, audience, media, territory and duration. Availability and terms must be confirmed for each request.</p><p>Images may not be reproduced or used beyond the permissions expressly granted. Written authorization and the agreed license terms determine what is allowed.</p><a class="cta" href="#contact-en">REQUEST LICENSING INFORMATION →</a><p class="note">Select “Licensing” in the contact example; no request is sent from this preview.</p></div></div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>LICENSING · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="contact-en" lang="en">
+      <div class="screen-label">03 / CONTACT · ENGLISH · DESIGN PREVIEW</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Contact navigation"><a href="#hospitality-en"><span class="number">01</span>Hospitality</a><a href="#licensing-en"><span class="number">02</span>Licensing</a><a href="#contact-en" aria-current="page"><span class="number">03</span>Contact</a><a class="language" href="#contact-es" lang="es">ES ↓</a></nav></header>
+      <div class="contact wrap">
+        <div class="contact-copy"><p class="eyebrow">Start a conversation</p><h1>Let’s talk<br>about your idea.</h1><p>For artwork, hospitality, licensing or general inquiries, tell us a little about what you have in mind.</p><p>Contact inquiries are separate from newsletter subscriptions.</p></div>
+        <div class="form-panel" aria-label="Contact form preview"><h2>Send an inquiry</h2><p class="help">* Required field · Preview only; no information is sent or saved.</p>
+          <div class="field"><label for="name-en">Name *</label><input id="name-en" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email-en">Email address *</label><input id="email-en" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="type-en">Inquiry type *</label><select id="type-en" required><option value="" selected>Select a topic</option><option>Artwork</option><option>Hospitality</option><option>Licensing</option><option>Other</option></select></div>
+          <div class="field"><label for="message-en">Message *</label><textarea id="message-en" required></textarea></div>
+          <button class="button" type="button" disabled>Send inquiry · preview</button>
+        </div>
+      </div>
+      <div class="states wrap"><div class="section-top"><div><p class="eyebrow">Design review / Contact</p><h2>Form states</h2></div><span>Examples only · not live feedback</span></div>
+        <div class="state-grid"><div class="state error"><strong>Validation error</strong><p>Error: enter a valid email address.</p></div><div class="state"><strong>Sending</strong><p>Sending your inquiry…</p></div><div class="state success"><strong>Sent</strong><p>Your inquiry has been sent. Thank you.</p></div><div class="state error"><strong>Sending failed</strong><p>We couldn’t send your inquiry. Please try again.</p></div></div>
+        <p class="note">In the working site, errors will be associated with fields, feedback announced, and entered information retained on failure. Confirmation appears only after a successful send.</p>
+      </div>
+      <div class="newsletter wrap"><div class="newsletter-copy"><p class="eyebrow">A quieter way to keep in touch</p><h2>Notes from<br>the landscape.</h2><p>An optional newsletter about photography and new stories. Subscribing is separate from sending a contact inquiry.</p></div>
+        <div class="form-panel" aria-label="Newsletter preview"><h3>Newsletter · preview</h3><p class="help">* Required field · This sample does not subscribe or save data.</p><div class="field"><label for="newsletter-en">Email address *</label><input id="newsletter-en" type="email" autocomplete="email" required></div><div class="check"><input id="consent-en" type="checkbox" required><label for="consent-en">I agree to receive the newsletter. I can unsubscribe from promotional emails at any time. *</label></div><button class="button" type="button" disabled>Subscribe · preview</button>
+          <div class="newsletter-states"><p><strong>Pending confirmation example:</strong> Check your email and follow the confirmation link to activate your subscription.</p><p><strong>Error example:</strong> We couldn’t process your request. Please try again.</p></div>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>CONTACT · CONCEPT</span></footer>
+    </section>
+
+    <section class="screen" id="hospitality-es" lang="es">
+      <div class="screen-label">04 / HOSPITALITY · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Navegación de Hospitality"><a href="#hospitality-es" aria-current="page"><span class="number">01</span>Hospitality</a><a href="#licensing-es"><span class="number">02</span>Licencias</a><a href="#contact-es"><span class="number">03</span>Contacto</a><a class="language" href="#hospitality-en" lang="en">EN ↑</a></nav></header>
+      <div class="intro wrap"><div><p class="eyebrow">Paisaje / Hospitality</p><h1>Espacios con<br>sentido de lugar.</h1></div><p>La presencia del mundo natural en espacios creados para ser vividos. Una propuesta editorial para hospitalidad e interiores.</p></div>
+      <div class="hero-image"><img src="fotos-test-v1/TEST-005.jpg" alt="Cumbres patagónicas sobre un lago"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="area wrap"><div class="section-top"><div><p class="eyebrow">Para espacios con intención</p><h2>Un paisaje para cada lugar.</h2></div><span>Propuesta · contenido de prueba</span></div>
+        <div class="three-columns"><div class="item"><p class="eyebrow">01 / Hoteles</p><h3>Lugares para quedarse.</h3><p>Fotografía como parte de la atmósfera de habitaciones y espacios compartidos.</p></div><div class="item"><p class="eyebrow">02 / Interioristas</p><h3>Espacios por crear.</h3><p>Explorar obras en diálogo con los materiales y el carácter de cada proyecto.</p></div><div class="item"><p class="eyebrow">03 / Viñas</p><h3>Lugares con raíces.</h3><p>Acercar el paisaje a espacios vinculados al territorio y la experiencia.</p></div></div>
+        <a class="cta" href="#contact-es">CONVERSEMOS SOBRE TU PROYECTO →</a><p class="note">Selecciona «Hospitality» en el ejemplo de contacto; esta maqueta no preselecciona ni envía consultas.</p>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>HOSPITALITY · PROPUESTA</span></footer>
+    </section>
+
+    <section class="screen" id="licensing-es" lang="es">
+      <div class="screen-label">05 / LICENCIAS · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Navegación de licencias"><a href="#hospitality-es"><span class="number">01</span>Hospitality</a><a href="#licensing-es" aria-current="page"><span class="number">02</span>Licencias</a><a href="#contact-es"><span class="number">03</span>Contacto</a><a class="language" href="#licensing-en" lang="en">EN ↑</a></nav></header>
+      <div class="intro wrap"><div><p class="eyebrow">Fotografía / Licencias</p><h1>Imágenes con<br>propósito.</h1></div><p>Explora el uso personal o comercial de fotografías de paisaje mediante una consulta adaptada a tu proyecto.</p></div>
+      <div class="hero-image"><img src="fotos-test-v1/TEST-011.jpg" alt="Luz cálida sobre una montaña de los Andes"><span class="signature" aria-hidden="true">Test Signature</span></div>
+      <div class="rights wrap"><div><p class="eyebrow">Un uso con intención</p><h2>Cada uso tiene<br>un contexto.</h2></div><div><p>Cuéntanos qué imagen te interesa y describe el uso previsto, la audiencia, los medios, el territorio y la duración. La disponibilidad y las condiciones deben confirmarse en cada consulta.</p><p>Las imágenes no pueden reproducirse ni utilizarse más allá de los permisos expresamente concedidos. La autorización escrita y las condiciones de la licencia acordada determinarán los usos permitidos.</p><a class="cta" href="#contact-es">SOLICITAR INFORMACIÓN DE LICENCIA →</a><p class="note">Selecciona «Licencias» en el ejemplo de contacto; esta maqueta no envía solicitudes.</p></div></div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>LICENCIAS · PROPUESTA</span></footer>
+    </section>
+
+    <section class="screen" id="contact-es" lang="es">
+      <div class="screen-label">06 / CONTACTO · ESPAÑOL · PROPUESTA DE DISEÑO</div>
+      <header class="header"><div class="brand"><span class="brand-mark">CLG</span><span>CHILE<br>LANDSCAPE GALLERY</span></div><nav class="nav" aria-label="Navegación de contacto"><a href="#hospitality-es"><span class="number">01</span>Hospitality</a><a href="#licensing-es"><span class="number">02</span>Licencias</a><a href="#contact-es" aria-current="page"><span class="number">03</span>Contacto</a><a class="language" href="#contact-en" lang="en">EN ↑</a></nav></header>
+      <div class="contact wrap">
+        <div class="contact-copy"><p class="eyebrow">Iniciemos una conversación</p><h1>Hablemos<br>de tu idea.</h1><p>Para consultas sobre obras, Hospitality, licencias u otros temas, cuéntanos qué tienes en mente.</p><p>Las consultas de contacto son independientes de la suscripción al newsletter.</p></div>
+        <div class="form-panel" aria-label="Muestra del formulario de contacto"><h2>Enviar una consulta</h2><p class="help">* Campo obligatorio · Solo muestra; no se envía ni guarda información.</p>
+          <div class="field"><label for="name-es">Nombre *</label><input id="name-es" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email-es">Correo electrónico *</label><input id="email-es" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="type-es">Tipo de consulta *</label><select id="type-es" required><option value="" selected>Selecciona un tema</option><option>Obra</option><option>Hospitality</option><option>Licencias</option><option>Otro</option></select></div>
+          <div class="field"><label for="message-es">Mensaje *</label><textarea id="message-es" required></textarea></div>
+          <button class="button" type="button" disabled>Enviar consulta · muestra</button>
+        </div>
+      </div>
+      <div class="states wrap"><div class="section-top"><div><p class="eyebrow">Revisión de diseño / Contacto</p><h2>Estados del formulario</h2></div><span>Solo ejemplos · no son respuestas reales</span></div>
+        <div class="state-grid"><div class="state error"><strong>Error de validación</strong><p>Error: introduce un correo electrónico válido.</p></div><div class="state"><strong>Enviando</strong><p>Enviando tu consulta…</p></div><div class="state success"><strong>Enviado</strong><p>Tu consulta fue enviada. Gracias.</p></div><div class="state error"><strong>Error de envío</strong><p>No pudimos enviar tu consulta. Inténtalo nuevamente.</p></div></div>
+        <p class="note">En el sitio funcional, los errores se asociarán a sus campos, se anunciarán los mensajes y se conservará lo escrito ante un fallo. La confirmación aparecerá solo después de un envío exitoso.</p>
+      </div>
+      <div class="newsletter wrap"><div class="newsletter-copy"><p class="eyebrow">Otra forma de mantenernos en contacto</p><h2>Notas desde<br>el paisaje.</h2><p>Un newsletter opcional sobre fotografía y nuevas historias. La suscripción es independiente de las consultas de contacto.</p></div>
+        <div class="form-panel" aria-label="Muestra de suscripción al newsletter"><h3>Newsletter · muestra</h3><p class="help">* Campo obligatorio · Esta muestra no suscribe ni guarda datos.</p><div class="field"><label for="newsletter-es">Correo electrónico *</label><input id="newsletter-es" type="email" autocomplete="email" required></div><div class="check"><input id="consent-es" type="checkbox" required><label for="consent-es">Acepto recibir el newsletter. Puedo darme de baja de los correos promocionales en cualquier momento. *</label></div><button class="button" type="button" disabled>Suscribirse · muestra</button>
+          <div class="newsletter-states"><p><strong>Ejemplo de confirmación pendiente:</strong> Revisa tu correo y sigue el enlace de confirmación para activar tu suscripción.</p><p><strong>Ejemplo de error:</strong> No pudimos procesar tu solicitud. Inténtalo nuevamente.</p></div>
+        </div>
+      </div>
+      <footer class="footer"><span>CHILE LANDSCAPE GALLERY</span><span>CONTACTO · PROPUESTA</span></footer>
+    </section>
+  </main>
+</body>
+</html>
